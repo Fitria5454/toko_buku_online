@@ -117,8 +117,9 @@ $adminPage  = 'books';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 
@@ -129,11 +130,11 @@ $adminPage  = 'books';
         <!-- Topbar -->
         <div class="admin-topbar">
             <div>
-                <h1 class="admin-page-title">📚 Kelola Buku</h1>
+                <h1 class="admin-page-title"><iconify-icon icon="ph:book-open" class="me-2"></iconify-icon>Kelola Buku</h1>
                 <p class="admin-page-subtitle">Tambah, edit, dan hapus data buku</p>
             </div>
             <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalBook" id="btnTambah">
-                <i class="bi bi-plus-lg"></i> Tambah Buku
+                <iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah Buku
             </button>
         </div>
 
@@ -145,7 +146,7 @@ $adminPage  = 'books';
                 <div class="row g-3 align-items-center">
                     <div class="col-md-8">
                         <div class="search-input-wrapper">
-                            <i class="bi bi-search search-icon"></i>
+                            <iconify-icon icon="ph:magnifying-glass" class="search-icon"></iconify-icon>
                             <input type="text" name="search" class="search-input"
                                    placeholder="Cari judul atau pengarang..."
                                    value="<?= e($search) ?>">
@@ -153,13 +154,13 @@ $adminPage  = 'books';
                     </div>
                     <div class="col-md-2">
                         <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:0.75rem;">
-                            <i class="bi bi-search"></i> Cari
+                            <iconify-icon icon="ph:magnifying-glass"></iconify-icon> Cari
                         </button>
                     </div>
                     <?php if ($search): ?>
                     <div class="col-md-2">
                         <a href="/admin/books.php" class="btn-secondary-custom w-100" style="justify-content:center;padding:0.72rem;">
-                            <i class="bi bi-x"></i> Reset
+                            <iconify-icon icon="ph:x"></iconify-icon> Reset
                         </a>
                     </div>
                     <?php endif; ?>
@@ -200,7 +201,7 @@ $adminPage  = 'books';
                             <td>
                                 <div style="font-weight:600;color:var(--text-primary);"><?= e($book['title']) ?></div>
                                 <div style="font-size:0.8rem;color:var(--text-muted);">
-                                    <i class="bi bi-person me-1"></i><?= e($book['author']) ?>
+                                    <iconify-icon icon="ph:user" class="me-1"></iconify-icon><?= e($book['author']) ?>
                                     <?php if ($book['isbn']): ?>
                                     | ISBN: <?= e($book['isbn']) ?>
                                     <?php endif; ?>
@@ -217,12 +218,12 @@ $adminPage  = 'books';
                                 <div class="d-flex gap-2">
                                     <button class="btn-success-custom btn-edit"
                                             data-book='<?= json_encode($book) ?>'>
-                                        <i class="bi bi-pencil"></i> Edit
+                                        <iconify-icon icon="ph:pencil-simple"></iconify-icon> Edit
                                     </button>
-                                    <a href="/admin/books.php?action=delete&id=<?= $book['id'] ?>"
+                                    <a href="/admin/books.php?action=delete&id=<?= $book['id_books'] ?>"
                                        class="btn-danger-custom"
                                        data-confirm="Yakin ingin menghapus buku \"<?= e($book['title']) ?>\"?">
-                                        <i class="bi bi-trash"></i> Hapus
+                                        <iconify-icon icon="ph:trash"></iconify-icon> Hapus
                                     </a>
                                 </div>
                             </td>
@@ -260,7 +261,7 @@ $adminPage  = 'books';
                             <select name="category_id" id="formCategory" class="filter-select" required>
                                 <option value="">Pilih Kategori</option>
                                 <?php foreach ($categories as $cat): ?>
-                                <option value="<?= $cat['id'] ?>"><?= e($cat['name']) ?></option>
+                                <option value="<?= $cat['id_categories'] ?>"><?= e($cat['name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -295,7 +296,7 @@ $adminPage  = 'books';
                 <div class="modal-footer modal-footer-custom">
                     <button type="button" class="btn-secondary-custom" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn-primary-custom" id="modalSubmitBtn">
-                        <i class="bi bi-plus-lg"></i> Tambah Buku
+                        <iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah Buku
                     </button>
                 </div>
             </form>
@@ -318,7 +319,7 @@ $adminPage  = 'books';
         formAction.value = 'create';
         formId.value     = '';
         document.getElementById('bookForm').reset();
-        submitBtn.innerHTML = '<i class="bi bi-plus-lg"></i> Tambah Buku';
+        submitBtn.innerHTML = '<iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah Buku';
     });
 
     // Tombol Edit → Isi form dengan data buku
@@ -341,7 +342,7 @@ $adminPage  = 'books';
             for (let opt of catSel.options) {
                 opt.selected = (opt.value == book.id_categories);
             }
-            submitBtn.innerHTML = '<i class="bi bi-check-lg"></i> Simpan Perubahan';
+            submitBtn.innerHTML = '<iconify-icon icon="ph:check-bold"></iconify-icon> Simpan Perubahan';
             modal.show();
         });
     });

@@ -55,13 +55,13 @@ require_once 'includes/header.php';
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                <div class="section-badge mb-3">📚 Toko Buku Online #1</div>
+                <div class="section-badge mb-3"><iconify-icon icon="ph:books" class="me-1"></iconify-icon> Toko Buku Online #1</div>
                 <h1 class="hero-title">Temukan Buku <br> <span class="highlight">Favoritmu</span> di Sini</h1>
                 <p class="hero-subtitle">Ribuan koleksi buku pilihan. Dari fiksi, teknologi, hingga bisnis — semua ada di BookNest.</p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="#katalog" class="btn-primary-custom"><i class="bi bi-search"></i> Jelajahi Katalog</a>
+                    <a href="#katalog" class="btn-primary-custom"><iconify-icon icon="ph:magnifying-glass" class="me-1"></iconify-icon> Jelajahi Katalog</a>
                     <?php if (!isLoggedIn()): ?>
-                    <a href="/register.php" class="btn-secondary-custom"><i class="bi bi-person-plus"></i> Daftar Gratis</a>
+                    <a href="/register.php" class="btn-secondary-custom"><iconify-icon icon="ph:user-plus" class="me-1"></iconify-icon> Daftar Gratis</a>
                     <?php endif; ?>
                 </div>
                 <div class="hero-stats">
@@ -103,7 +103,7 @@ require_once 'includes/header.php';
                     <div class="book-card-body d-flex flex-column flex-grow-1 p-3">
                         <span class="book-category-badge mb-2"><?= e($book['category_name']) ?></span>
                         <h3 class="book-title"><?= e($book['title']) ?></h3>
-                        <p class="book-author"><i class="bi bi-person me-1"></i><?= e($book['author']) ?></p>
+                        <p class="book-author"><iconify-icon icon="ph:user" class="me-1"></iconify-icon><?= e($book['author']) ?></p>
                         
                         <div class="d-flex align-items-center justify-content-between mt-auto">
                             <span class="book-price"><?= formatRupiah($book['price']) ?></span>

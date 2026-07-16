@@ -57,8 +57,9 @@ $pageTitle = 'Login - BookNest';
     <meta name="description" content="Login ke akun BookNest Anda dan nikmati ribuan pilihan buku.">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 
@@ -66,7 +67,7 @@ $pageTitle = 'Login - BookNest';
     <div class="auth-card">
         <!-- Logo -->
         <div class="auth-logo">
-            <div style="font-size:3rem;">📚</div>
+            <div style="font-size:3rem;"><iconify-icon icon="ph:book-open-text"></iconify-icon></div>
             <div class="auth-logo-text">BookNest</div>
         </div>
 
@@ -77,14 +78,14 @@ $pageTitle = 'Login - BookNest';
         <!-- Alert Messages -->
         <?php if ($error): ?>
         <div class="alert alert-danger alert-dismissible alert-auto-hide mb-3" role="alert">
-            <i class="bi bi-exclamation-circle me-2"></i><?= e($error) ?>
+            <iconify-icon icon="ph:warning-circle" class="me-2"></iconify-icon><?= e($error) ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         <?php endif; ?>
 
         <?php if ($success): ?>
         <div class="alert alert-success alert-dismissible alert-auto-hide mb-3" role="alert">
-            <i class="bi bi-check-circle me-2"></i><?= e($success) ?>
+            <iconify-icon icon="ph:check-circle" class="me-2"></iconify-icon><?= e($success) ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         <?php endif; ?>
@@ -93,7 +94,7 @@ $pageTitle = 'Login - BookNest';
         <form method="POST" action="/login.php" id="loginForm" novalidate>
             <div class="form-group-custom">
                 <label class="form-label-custom" for="email">
-                    <i class="bi bi-envelope me-1"></i> Alamat Email
+                    <iconify-icon icon="ph:envelope-simple" class="me-1"></iconify-icon> Alamat Email
                 </label>
                 <input type="email" 
                        id="email" 
@@ -107,7 +108,7 @@ $pageTitle = 'Login - BookNest';
 
             <div class="form-group-custom">
                 <label class="form-label-custom" for="password">
-                    <i class="bi bi-lock me-1"></i> Password
+                    <iconify-icon icon="ph:lock-simple" class="me-1"></iconify-icon> Password
                 </label>
                 <div style="position:relative;">
                     <input type="password" 
@@ -121,20 +122,20 @@ $pageTitle = 'Login - BookNest';
                     <button type="button" 
                             id="togglePassword"
                             style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
-                        <i class="bi bi-eye" id="eyeIcon"></i>
+                        <iconify-icon id="eyeIcon" icon="ph:eye"></iconify-icon>
                     </button>
                 </div>
             </div>
 
             <button type="submit" class="btn-auth" id="submitBtn">
-                <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+                <iconify-icon icon="ph:sign-in" class="me-2"></iconify-icon>Masuk
             </button>
         </form>
 
         <!-- Demo credentials hint -->
         <div class="mt-3 p-3 rounded-3" style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);">
             <p style="font-size:0.78rem;color:var(--text-muted);margin:0;text-align:center;">
-                <i class="bi bi-info-circle me-1"></i>
+                <iconify-icon icon="ph:info" class="me-1"></iconify-icon>
                 <strong style="color:var(--primary-light);">Demo:</strong>
                 Admin: <code style="color:var(--accent);">admin@booknest.com</code> |
                 User: <code style="color:var(--accent);">budi@email.com</code><br>
@@ -162,10 +163,10 @@ $pageTitle = 'Login - BookNest';
         const icon = document.getElementById('eyeIcon');
         if (pwd.type === 'password') {
             pwd.type = 'text';
-            icon.className = 'bi bi-eye-slash';
+            icon.setAttribute('icon', 'ph:eye-slash');
         } else {
             pwd.type = 'password';
-            icon.className = 'bi bi-eye';
+            icon.setAttribute('icon', 'ph:eye');
         }
     });
 

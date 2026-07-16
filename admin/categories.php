@@ -77,7 +77,14 @@ $categories = $db->query("
 $pageTitle = 'Kelola Kategori - Admin BookNest';
 $adminPage = 'categories';
 
-$categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pendidikan'=>'🎓','Bisnis'=>'💼','Sains'=>'🔬'];
+$categoryEmojis = [
+    'Fiksi' => '<iconify-icon icon="ph:book-open-text"></iconify-icon>',
+    'Non-Fiksi' => '<iconify-icon icon="ph:newspaper"></iconify-icon>',
+    'Teknologi' => '<iconify-icon icon="ph:laptop"></iconify-icon>',
+    'Pendidikan' => '<iconify-icon icon="ph:graduation-cap"></iconify-icon>',
+    'Bisnis' => '<iconify-icon icon="ph:briefcase"></iconify-icon>',
+    'Sains' => '<iconify-icon icon="ph:flask"></iconify-icon>'
+];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -86,8 +93,9 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 <div class="admin-layout">
@@ -95,11 +103,11 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
     <main class="admin-content">
         <div class="admin-topbar">
             <div>
-                <h1 class="admin-page-title">🗂️ Kelola Kategori</h1>
+                <h1 class="admin-page-title"><iconify-icon icon="ph:squares-four" class="me-2"></iconify-icon>Kelola Kategori</h1>
                 <p class="admin-page-subtitle">Tambah dan kelola kategori buku</p>
             </div>
             <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalCategory" id="btnTambah">
-                <i class="bi bi-plus-lg"></i> Tambah Kategori
+                <iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah Kategori
             </button>
         </div>
 
@@ -108,7 +116,7 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
         <div class="row g-4">
             <!-- Grid Kategori -->
             <?php foreach ($categories as $cat): 
-                $emoji = $categoryEmojis[$cat['name']] ?? '📁';
+                $emoji = $categoryEmojis[$cat['name']] ?? '<iconify-icon icon="ph:folder"></iconify-icon>';
             ?>
             <div class="col-sm-6 col-lg-4">
                 <div class="stat-card" style="cursor:default;">
@@ -119,12 +127,12 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
                                     data-id="<?= $cat['id_categories'] ?>"
                                     data-name="<?= e($cat['name']) ?>"
                                     data-desc="<?= e($cat['description'] ?? '') ?>">
-                                <i class="bi bi-pencil"></i>
+                                <iconify-icon icon="ph:pencil-simple"></iconify-icon>
                             </button>
                             <a href="/admin/categories.php?action=delete&id=<?= $cat['id_categories'] ?>"
                                class="btn-danger-custom"
                                data-confirm="Hapus kategori \"<?= e($cat['name']) ?>\"?">
-                                <i class="bi bi-trash"></i>
+                                <iconify-icon icon="ph:trash"></iconify-icon>
                             </a>
                         </div>
                     </div>
@@ -147,7 +155,7 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
             <?php if (empty($categories)): ?>
             <div class="col-12">
                 <div class="empty-state">
-                    <div class="empty-state-icon">🗂️</div>
+                    <div class="empty-state-icon"><iconify-icon icon="ph:squares-four"></iconify-icon></div>
                     <div class="empty-state-title">Belum ada kategori</div>
                     <button class="btn-primary-custom mt-3" data-bs-toggle="modal" data-bs-target="#modalCategory">
                         Tambah Kategori Pertama
@@ -185,7 +193,7 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
                 <div class="modal-footer modal-footer-custom">
                     <button type="button" class="btn-secondary-custom" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn-primary-custom" id="catSubmitBtn">
-                        <i class="bi bi-plus-lg"></i> Tambah
+                        <iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah
                     </button>
                 </div>
             </form>
@@ -204,7 +212,7 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
         document.getElementById('catId').value     = '';
         document.getElementById('catName').value   = '';
         document.getElementById('catDesc').value   = '';
-        document.getElementById('catSubmitBtn').innerHTML = '<i class="bi bi-plus-lg"></i> Tambah';
+        document.getElementById('catSubmitBtn').innerHTML = '<iconify-icon icon="ph:plus-bold"></iconify-icon> Tambah';
     });
 
     document.querySelectorAll('.btn-edit-cat').forEach(btn => {
@@ -214,7 +222,7 @@ $categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pend
             document.getElementById('catId').value     = this.dataset.id;
             document.getElementById('catName').value   = this.dataset.name;
             document.getElementById('catDesc').value   = this.dataset.desc;
-            document.getElementById('catSubmitBtn').innerHTML = '<i class="bi bi-check-lg"></i> Simpan';
+            document.getElementById('catSubmitBtn').innerHTML = '<iconify-icon icon="ph:check-bold"></iconify-icon> Simpan';
             catModal.show();
         });
     });

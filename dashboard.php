@@ -85,7 +85,14 @@ $pageTitle  = 'Dashboard - BookNest';
 $activePage = 'dashboard';
 
 // Emoji kategori
-$categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pendidikan'=>'🎓','Bisnis'=>'💼','Sains'=>'🔬'];
+$categoryEmojis = [
+    'Fiksi' => '<iconify-icon icon="ph:book-open-text"></iconify-icon>',
+    'Non-Fiksi' => '<iconify-icon icon="ph:newspaper"></iconify-icon>',
+    'Teknologi' => '<iconify-icon icon="ph:laptop"></iconify-icon>',
+    'Pendidikan' => '<iconify-icon icon="ph:graduation-cap"></iconify-icon>',
+    'Bisnis' => '<iconify-icon icon="ph:briefcase"></iconify-icon>',
+    'Sains' => '<iconify-icon icon="ph:flask"></iconify-icon>'
+];
 require_once 'includes/header.php';
 ?>
 
@@ -99,36 +106,36 @@ require_once 'includes/header.php';
             <p style="color:var(--text-muted);">Selamat datang di dashboard Anda</p>
         </div>
         <a href="/index.php" class="btn-primary-custom">
-            <i class="bi bi-bag-plus"></i> Belanja Lagi
-        </a>
+        <iconify-icon icon="ph:shopping-bag" class="me-1"></iconify-icon> Belanja Lagi
+    </a>
     </div>
 
     <!-- Stats Cards -->
     <div class="row g-4 mb-5">
         <div class="col-sm-6 col-lg-3">
             <div class="stat-card purple">
-                <div class="stat-icon">🛒</div>
+                <div class="stat-icon"><iconify-icon icon="ph:shopping-cart" style="font-size:2rem;"></iconify-icon></div>
                 <div class="stat-value"><?= $stats['total'] ?? 0 ?></div>
                 <div class="stat-label">Total Pesanan</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
             <div class="stat-card green">
-                <div class="stat-icon">✅</div>
+                <div class="stat-icon"><iconify-icon icon="ph:check-circle" style="font-size:2rem;"></iconify-icon></div>
                 <div class="stat-value"><?= $stats['selesai'] ?? 0 ?></div>
                 <div class="stat-label">Pesanan Selesai</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
             <div class="stat-card yellow">
-                <div class="stat-icon">⏳</div>
+                <div class="stat-icon"><iconify-icon icon="ph:clock-countdown" style="font-size:2rem;"></iconify-icon></div>
                 <div class="stat-value"><?= $stats['aktif'] ?? 0 ?></div>
                 <div class="stat-label">Pesanan Aktif</div>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
             <div class="stat-card red">
-                <div class="stat-icon">💰</div>
+                <div class="stat-icon"><iconify-icon icon="ph:money" style="font-size:2rem;"></iconify-icon></div>
                 <div class="stat-value" style="font-size:1.2rem;">
                     <?= formatRupiah($stats['total_bayar'] ?? 0) ?>
                 </div>
@@ -142,12 +149,12 @@ require_once 'includes/header.php';
         <div class="col-lg-8">
             <div class="table-card">
                 <div class="table-card-header">
-                    <h2 class="table-card-title">📦 Riwayat Pesanan</h2>
+                    <h2 class="table-card-title"><iconify-icon icon="ph:package" class="me-2"></iconify-icon>Riwayat Pesanan</h2>
                 </div>
 
                 <?php if (empty($orders)): ?>
                 <div class="empty-state">
-                    <div class="empty-state-icon">📭</div>
+                    <div class="empty-state-icon"><iconify-icon icon="ph:mailbox"></iconify-icon></div>
                     <div class="empty-state-title">Belum ada pesanan</div>
                     <p>Yuk, mulai belanja buku favorit kamu!</p>
                     <a href="/index.php" class="btn-primary-custom mt-3">Jelajahi Buku</a>
@@ -198,7 +205,7 @@ require_once 'includes/header.php';
             <!-- Profil Card -->
             <div class="table-card mb-4">
                 <div class="table-card-header">
-                    <h2 class="table-card-title">👤 Profil Saya</h2>
+                    <h2 class="table-card-title"><iconify-icon icon="ph:user" class="me-2"></iconify-icon>Profil Saya</h2>
                 </div>
                 <div style="padding:1.5rem;">
                     <?php if ($profileError): ?>
@@ -231,7 +238,7 @@ require_once 'includes/header.php';
                                       placeholder="Alamat lengkap Anda"><?= e($user['address'] ?? '') ?></textarea>
                         </div>
                         <button type="submit" name="update_profile" class="btn-primary-custom w-100" style="justify-content:center;">
-                            <i class="bi bi-check-lg"></i> Simpan Perubahan
+                            <iconify-icon icon="ph:check-bold"></iconify-icon> Simpan Perubahan
                         </button>
                     </form>
                 </div>
@@ -240,7 +247,7 @@ require_once 'includes/header.php';
             <!-- Ubah Password -->
             <div class="table-card">
                 <div class="table-card-header">
-                    <h2 class="table-card-title">🔒 Ubah Password</h2>
+                    <h2 class="table-card-title"><iconify-icon icon="ph:lock-key" class="me-2"></iconify-icon>Keamanan</h2>
                 </div>
                 <div style="padding:1.5rem;">
                     <?php if ($pwdError): ?>
@@ -267,7 +274,7 @@ require_once 'includes/header.php';
                                    placeholder="Ulangi password baru" required>
                         </div>
                         <button type="submit" name="change_password" class="btn-secondary-custom w-100" style="justify-content:center;">
-                            <i class="bi bi-shield-lock"></i> Ubah Password
+                            <iconify-icon icon="ph:shield-check"></iconify-icon> Ubah Password
                         </button>
                     </form>
                 </div>

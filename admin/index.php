@@ -52,8 +52,9 @@ $adminPage   = 'dashboard';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css?v=<?= time() ?>" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 
@@ -71,10 +72,10 @@ $adminPage   = 'dashboard';
             </div>
             <div class="d-flex align-items-center gap-3">
                 <span style="font-size:0.85rem;color:var(--text-muted);">
-                    <i class="bi bi-calendar me-1"></i><?= date('d F Y') ?>
+                    <iconify-icon icon="ph:calendar" class="me-1"></iconify-icon><?= date('d F Y') ?>
                 </span>
                 <a href="/index.php" target="_blank" class="btn-secondary-custom" style="padding:0.4rem 1rem;font-size:0.85rem;">
-                    <i class="bi bi-box-arrow-up-right"></i> Lihat Toko
+                    <iconify-icon icon="ph:arrow-square-out"></iconify-icon> Lihat Toko
                 </a>
             </div>
         </div>
@@ -85,28 +86,28 @@ $adminPage   = 'dashboard';
         <div class="row g-4 mb-5">
             <div class="col-sm-6 col-xl-3">
                 <div class="stat-card purple">
-                    <div class="stat-icon">📚</div>
+                    <div class="stat-icon"><iconify-icon icon="ph:books" style="font-size:2rem;"></iconify-icon></div>
                     <div class="stat-value" data-target="<?= $totalBooks ?>"><?= $totalBooks ?></div>
                     <div class="stat-label">Total Buku</div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
                 <div class="stat-card green">
-                    <div class="stat-icon">👥</div>
+                    <div class="stat-icon"><iconify-icon icon="ph:users" style="font-size:2rem;"></iconify-icon></div>
                     <div class="stat-value" data-target="<?= $totalUsers ?>"><?= $totalUsers ?></div>
                     <div class="stat-label">Total Pengguna</div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
                 <div class="stat-card yellow">
-                    <div class="stat-icon">🛒</div>
+                    <div class="stat-icon"><iconify-icon icon="ph:shopping-cart" style="font-size:2rem;"></iconify-icon></div>
                     <div class="stat-value" data-target="<?= $totalOrders ?>"><?= $totalOrders ?></div>
                     <div class="stat-label">Total Pesanan</div>
                 </div>
             </div>
             <div class="col-sm-6 col-xl-3">
                 <div class="stat-card red">
-                    <div class="stat-icon">💰</div>
+                    <div class="stat-icon"><iconify-icon icon="ph:money" style="font-size:2rem;"></iconify-icon></div>
                     <div class="stat-value" style="font-size:1.3rem;"><?= formatRupiah($totalRevenue) ?></div>
                     <div class="stat-label">Total Pendapatan</div>
                 </div>
@@ -118,16 +119,16 @@ $adminPage   = 'dashboard';
             <div class="col-12">
                 <div class="table-card">
                     <div class="table-card-header">
-                        <h2 class="table-card-title">📊 Status Pesanan</h2>
+                        <h2 class="table-card-title mb-4"><iconify-icon icon="ph:chart-line-up" class="me-2"></iconify-icon>Ringkasan Statistik</h2>
                     </div>
                     <div class="d-flex flex-wrap gap-3 p-4">
                         <?php
                         $statusInfo = [
-                            'pending'   => ['Menunggu', 'warning', '⏳'],
-                            'confirmed' => ['Dikonfirmasi', 'info', '✅'],
-                            'shipped'   => ['Dikirim', 'primary', '🚚'],
-                            'delivered' => ['Selesai', 'success', '📦'],
-                            'cancelled' => ['Dibatalkan', 'danger', '❌'],
+                            'pending'   => ['Menunggu', 'warning', '<iconify-icon icon="ph:clock-countdown"></iconify-icon>'],
+                            'confirmed' => ['Dikonfirmasi', 'info', '<iconify-icon icon="ph:check-circle"></iconify-icon>'],
+                            'shipped'   => ['Dikirim', 'primary', '<iconify-icon icon="ph:truck"></iconify-icon>'],
+                            'delivered' => ['Selesai', 'success', '<iconify-icon icon="ph:package"></iconify-icon>'],
+                            'cancelled' => ['Dibatalkan', 'danger', '<iconify-icon icon="ph:x-circle"></iconify-icon>'],
                         ];
                         foreach ($statusInfo as $key => [$label, $color, $icon]):
                             $count = $orderStats[$key] ?? 0;
@@ -149,14 +150,14 @@ $adminPage   = 'dashboard';
             <div class="col-lg-7">
                 <div class="table-card">
                     <div class="table-card-header">
-                        <h2 class="table-card-title">🕐 Pesanan Terbaru</h2>
+                        <h2 class="table-card-title"><iconify-icon icon="ph:clock" class="me-2"></iconify-icon>Pesanan Terbaru</h2>
                         <a href="/admin/orders.php" style="color:var(--primary-light);font-size:0.85rem;text-decoration:none;">
-                            Lihat Semua <i class="bi bi-arrow-right"></i>
+                            Lihat Semua <iconify-icon icon="ph:arrow-right"></iconify-icon>
                         </a>
                     </div>
                     <?php if (empty($recentOrders)): ?>
                     <div class="empty-state py-4">
-                        <div class="empty-state-icon">📭</div>
+                        <div class="empty-state-icon"><iconify-icon icon="ph:mailbox"></iconify-icon></div>
                         <div class="empty-state-title">Belum ada pesanan</div>
                     </div>
                     <?php else: ?>
@@ -198,14 +199,14 @@ $adminPage   = 'dashboard';
             <div class="col-lg-5">
                 <div class="table-card">
                     <div class="table-card-header">
-                        <h2 class="table-card-title">⚠️ Stok Menipis</h2>
+                        <h2 class="table-card-title"><iconify-icon icon="ph:warning" class="me-2"></iconify-icon>Stok Menipis</h2>
                         <a href="/admin/books.php" style="color:var(--primary-light);font-size:0.85rem;text-decoration:none;">
-                            Kelola <i class="bi bi-arrow-right"></i>
+                            Kelola <iconify-icon icon="ph:arrow-right"></iconify-icon>
                         </a>
                     </div>
                     <?php if (empty($lowStockBooks)): ?>
                     <div class="empty-state py-4">
-                        <div class="empty-state-icon">✅</div>
+                        <div class="empty-state-icon"><iconify-icon icon="ph:check-circle"></iconify-icon></div>
                         <div class="empty-state-title">Semua stok aman</div>
                     </div>
                     <?php else: ?>

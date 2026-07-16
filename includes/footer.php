@@ -11,12 +11,12 @@
         <div class="row g-4">
             <!-- Brand -->
             <div class="col-lg-4">
-                <div class="footer-brand">📚 BookNest</div>
+                <div class="footer-brand"><iconify-icon icon="ph:book-open-text"></iconify-icon> BookNest</div>
                 <p class="footer-tagline mb-3">Temukan ribuan buku pilihan terbaik dengan harga terjangkau. Belanja mudah, nyaman, dan terpercaya.</p>
                 <div class="d-flex gap-3">
-                    <a href="#" class="footer-link" style="font-size:1.3rem;"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="footer-link" style="font-size:1.3rem;"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#" class="footer-link" style="font-size:1.3rem;"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-link" style="font-size:1.3rem;"><iconify-icon icon="ph:instagram-logo"></iconify-icon></a>
+                    <a href="#" class="footer-link" style="font-size:1.3rem;"><iconify-icon icon="ph:x-logo"></iconify-icon></a>
+                    <a href="#" class="footer-link" style="font-size:1.3rem;"><iconify-icon icon="ph:facebook-logo"></iconify-icon></a>
                 </div>
             </div>
 
@@ -41,14 +41,14 @@
             <!-- Kontak -->
             <div class="col-lg-3">
                 <h6 class="footer-heading">Kontak</h6>
-                <p class="footer-link"><i class="bi bi-envelope me-2"></i>info@booknest.id</p>
-                <p class="footer-link"><i class="bi bi-telephone me-2"></i>+62 812-3456-7890</p>
-                <p class="footer-link"><i class="bi bi-geo-alt me-2"></i>Jl. Pustaka No. 1, Kota Buku</p>
+                <p class="footer-link"><iconify-icon icon="ph:envelope-simple" class="me-2"></iconify-icon>info@booknest.id</p>
+                <p class="footer-link"><iconify-icon icon="ph:phone" class="me-2"></iconify-icon>+62 812-3456-7890</p>
+                <p class="footer-link"><iconify-icon icon="ph:map-pin" class="me-2"></iconify-icon>Jl. Pustaka No. 1, Kota Buku</p>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p>© 2026 BookNest. Dibuat dengan ❤️ oleh <strong>Kelompok 1</strong> — Pemrograman Web 2B</p>
+            <p>© 2026 BookNest. Dibuat dengan <iconify-icon icon="ph:heart-fill" style="color:red;"></iconify-icon> oleh <strong>Kelompok 1</strong> — Pemrograman Web 2B</p>
         </div>
     </div>
 </footer>

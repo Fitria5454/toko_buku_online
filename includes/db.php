@@ -33,7 +33,7 @@ function getDB(): PDO {
         } catch (PDOException $e) {
             // Tampilkan pesan error yang ramah (jangan tampilkan detail di produksi)
             die('<div style="text-align:center;padding:50px;font-family:sans-serif;">
-                    <h2>⚠️ Koneksi Database Gagal</h2>
+                    <h2><iconify-icon icon="ph:warning"></iconify-icon> Koneksi Database Gagal</h2>
                     <p>Pastikan server MySQL (Laragon/XAMPP) berjalan dan konfigurasi database sudah benar.</p>
                  </div>');
         }

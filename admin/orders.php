@@ -73,8 +73,9 @@ $adminPage = 'orders';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 <div class="admin-layout">
@@ -82,7 +83,7 @@ $adminPage = 'orders';
     <main class="admin-content">
         <div class="admin-topbar">
             <div>
-                <h1 class="admin-page-title">🛒 Kelola Pesanan</h1>
+                <h1 class="admin-page-title"><iconify-icon icon="ph:shopping-cart" class="me-2"></iconify-icon>Kelola Pesanan</h1>
                 <p class="admin-page-subtitle">Monitor dan perbarui status pesanan pelanggan</p>
             </div>
         </div>
@@ -97,11 +98,14 @@ $adminPage = 'orders';
                 Semua (<?= array_sum($statusCounts) ?>)
             </a>
             <?php
-            $statusLabels = [
-                'pending'=>'⏳ Menunggu','confirmed'=>'✅ Dikonfirmasi',
-                'shipped'=>'🚚 Dikirim','delivered'=>'📦 Selesai','cancelled'=>'❌ Dibatalkan'
+            $statusInfo = [
+                'pending'=>'<iconify-icon icon="ph:clock-countdown" class="me-1"></iconify-icon> Menunggu',
+                'confirmed'=>'<iconify-icon icon="ph:check-circle" class="me-1"></iconify-icon> Dikonfirmasi',
+                'shipped'=>'<iconify-icon icon="ph:truck" class="me-1"></iconify-icon> Dikirim',
+                'delivered'=>'<iconify-icon icon="ph:package" class="me-1"></iconify-icon> Selesai',
+                'cancelled'=>'<iconify-icon icon="ph:x-circle" class="me-1"></iconify-icon> Dibatalkan'
             ];
-            foreach ($statusLabels as $key => $label):
+            foreach ($statusInfo as $key => $label):
                 $count = $statusCounts[$key] ?? 0;
             ?>
             <a href="/admin/orders.php?status=<?= $key ?>"
@@ -121,7 +125,7 @@ $adminPage = 'orders';
                 <div class="row g-3 align-items-center">
                     <div class="col-md-9">
                         <div class="search-input-wrapper">
-                            <i class="bi bi-search search-icon"></i>
+                            <iconify-icon icon="ph:magnifying-glass" class="search-icon"></iconify-icon>
                             <input type="text" name="search" class="search-input"
                                    placeholder="Cari nama pembeli atau judul buku..."
                                    value="<?= e($search) ?>">
@@ -129,7 +133,7 @@ $adminPage = 'orders';
                     </div>
                     <div class="col-md-3">
                         <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:0.75rem;">
-                            <i class="bi bi-search"></i> Cari
+                            <iconify-icon icon="ph:magnifying-glass"></iconify-icon> Cari
                         </button>
                     </div>
                 </div>
@@ -190,7 +194,7 @@ $adminPage = 'orders';
                                         <?php endforeach; ?>
                                     </select>
                                     <button type="submit" name="update_status" class="btn-success-custom" style="white-space:nowrap;">
-                                        <i class="bi bi-check-lg"></i>
+                                        <iconify-icon icon="ph:check-bold"></iconify-icon>
                                     </button>
                                 </form>
                             </td>
