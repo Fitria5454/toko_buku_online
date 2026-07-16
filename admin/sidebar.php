@@ -28,7 +28,7 @@ $adminPage = $adminPage ?? '';
     <!-- Logo -->
     <div class="admin-sidebar-logo">
         <a href="/admin/index.php" class="text-decoration-none">
-            <span>📚 BookNest</span>
+            <span><iconify-icon icon="ph:book-open-text"></iconify-icon> BookNest</span>
         </a>
         <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Panel Administrator</div>
     </div>
@@ -46,29 +46,29 @@ $adminPage = $adminPage ?? '';
     <span class="admin-sidebar-title">Menu Utama</span>
 
     <a href="/admin/index.php" class="admin-nav-link <?= $adminPage === 'dashboard' ? 'active' : '' ?>">
-        <i class="bi bi-speedometer2 nav-icon"></i>
+        <iconify-icon icon="ph:gauge" class="nav-icon"></iconify-icon>
         Dashboard
     </a>
 
     <span class="admin-sidebar-title">Manajemen</span>
 
     <a href="/admin/books.php" class="admin-nav-link <?= $adminPage === 'books' ? 'active' : '' ?>">
-        <i class="bi bi-book nav-icon"></i>
+        <iconify-icon icon="ph:book-open" class="nav-icon"></iconify-icon>
         Kelola Buku
     </a>
 
     <a href="/admin/categories.php" class="admin-nav-link <?= $adminPage === 'categories' ? 'active' : '' ?>">
-        <i class="bi bi-grid nav-icon"></i>
+        <iconify-icon icon="ph:squares-four" class="nav-icon"></iconify-icon>
         Kelola Kategori
     </a>
 
     <a href="/admin/orders.php" class="admin-nav-link <?= $adminPage === 'orders' ? 'active' : '' ?>">
-        <i class="bi bi-bag nav-icon"></i>
+        <iconify-icon icon="ph:shopping-bag" class="nav-icon"></iconify-icon>
         Kelola Pesanan
     </a>
 
     <a href="/admin/users.php" class="admin-nav-link <?= $adminPage === 'users' ? 'active' : '' ?>">
-        <i class="bi bi-people nav-icon"></i>
+        <iconify-icon icon="ph:users" class="nav-icon"></iconify-icon>
         Kelola Pengguna
     </a>
 
@@ -76,18 +76,18 @@ $adminPage = $adminPage ?? '';
 
     <!-- Tombol Ubah Tema Admin -->
     <a href="#" class="admin-nav-link" onclick="ubahTemaAdmin(); return false;">
-        <i class="bi bi-palette nav-icon"></i>
+        <iconify-icon icon="ph:palette" class="nav-icon"></iconify-icon>
         Ubah Tema
     </a>
 
     <a href="/index.php" target="_blank" class="admin-nav-link">
-        <i class="bi bi-shop nav-icon"></i>
+        <iconify-icon icon="ph:storefront" class="nav-icon"></iconify-icon>
         Lihat Toko
     </a>
 
     <a href="/logout.php" class="admin-nav-link" style="color:var(--danger)!important;"
        onclick="return confirm('Yakin ingin logout?')">
-        <i class="bi bi-box-arrow-right nav-icon"></i>
+        <iconify-icon icon="ph:sign-out" class="nav-icon"></iconify-icon>
         Logout
     </a>
 </aside>

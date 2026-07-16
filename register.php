@@ -40,8 +40,9 @@ $pageTitle = 'Daftar Akun - BookNest';
     <meta name="description" content="Daftar akun BookNest gratis dan mulai belanja buku favoritmu.">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 
@@ -49,7 +50,7 @@ $pageTitle = 'Daftar Akun - BookNest';
     <div class="auth-card" style="max-width:520px;">
         <!-- Logo -->
         <div class="auth-logo">
-            <div style="font-size:3rem;">📚</div>
+            <div style="font-size:3rem;"><iconify-icon icon="ph:book-open-text"></iconify-icon></div>
             <div class="auth-logo-text">BookNest</div>
         </div>
 
@@ -58,14 +59,15 @@ $pageTitle = 'Daftar Akun - BookNest';
 
         <!-- Alert Messages -->
         <?php if ($error): ?>
-        <div class="alert alert-danger alert-auto-hide mb-3" role="alert">
-            <i class="bi bi-exclamation-circle me-2"></i><?= e($error) ?>
+        <div class="alert alert-danger alert-dismissible alert-auto-hide mb-3" role="alert">
+            <iconify-icon icon="ph:warning-circle" class="me-2"></iconify-icon><?= e($error) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         <?php endif; ?>
 
         <?php if ($success): ?>
         <div class="alert alert-success mb-3" role="alert">
-            <i class="bi bi-check-circle me-2"></i><?= e($success) ?>
+            <iconify-icon icon="ph:check-circle" class="me-2"></iconify-icon><?= e($success) ?>
             <br><small>Mengalihkan ke halaman login...</small>
         </div>
         <?php endif; ?>
@@ -75,7 +77,7 @@ $pageTitle = 'Daftar Akun - BookNest';
             <!-- Nama Lengkap -->
             <div class="form-group-custom">
                 <label class="form-label-custom" for="name">
-                    <i class="bi bi-person me-1"></i> Nama Lengkap
+                    <iconify-icon icon="ph:user" class="me-1"></iconify-icon> Nama Lengkap
                 </label>
                 <input type="text"
                        id="name"
@@ -90,7 +92,7 @@ $pageTitle = 'Daftar Akun - BookNest';
             <!-- Email -->
             <div class="form-group-custom">
                 <label class="form-label-custom" for="email">
-                    <i class="bi bi-envelope me-1"></i> Alamat Email
+                    <iconify-icon icon="ph:envelope-simple" class="me-1"></iconify-icon> Alamat Email
                 </label>
                 <input type="email"
                        id="email"
@@ -105,7 +107,7 @@ $pageTitle = 'Daftar Akun - BookNest';
             <!-- No. HP -->
             <div class="form-group-custom">
                 <label class="form-label-custom" for="phone">
-                    <i class="bi bi-telephone me-1"></i> Nomor HP <span style="color:var(--text-muted)">(opsional)</span>
+                    <iconify-icon icon="ph:phone" class="me-1"></iconify-icon> Nomor HP <span style="color:var(--text-muted)">(opsional)</span>
                 </label>
                 <input type="tel"
                        id="phone"
@@ -119,7 +121,7 @@ $pageTitle = 'Daftar Akun - BookNest';
             <!-- Password -->
             <div class="form-group-custom">
                 <label class="form-label-custom" for="password">
-                    <i class="bi bi-lock me-1"></i> Password
+                    <iconify-icon icon="ph:lock-simple" class="me-1"></iconify-icon> Password
                 </label>
                 <div style="position:relative;">
                     <input type="password"
@@ -132,7 +134,7 @@ $pageTitle = 'Daftar Akun - BookNest';
                            style="padding-right:3rem;">
                     <button type="button" id="togglePwd"
                             style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;">
-                        <i class="bi bi-eye" id="eyeIcon1"></i>
+                        <iconify-icon icon="ph:eye" id="eyeIcon1"></iconify-icon>
                     </button>
                 </div>
                 <!-- Password Strength Bar -->
@@ -145,7 +147,7 @@ $pageTitle = 'Daftar Akun - BookNest';
             <!-- Konfirmasi Password -->
             <div class="form-group-custom">
                 <label class="form-label-custom" for="confirm_password">
-                    <i class="bi bi-lock-fill me-1"></i> Konfirmasi Password
+                    <iconify-icon icon="ph:lock-key-fill" class="me-1"></iconify-icon> Konfirmasi Password
                 </label>
                 <div style="position:relative;">
                     <input type="password"
@@ -161,15 +163,15 @@ $pageTitle = 'Daftar Akun - BookNest';
             </div>
 
             <button type="submit" class="btn-auth" id="submitBtn">
-                <i class="bi bi-person-plus me-2"></i>Buat Akun
+                <iconify-icon icon="ph:user-plus" class="me-2"></iconify-icon>Buat Akun
             </button>
         </form>
 
         <div class="auth-footer mt-3">
             Sudah punya akun? <a href="/login.php">Masuk di sini</a>
         </div>
-        <div class="auth-footer mt-2">
-            <a href="/index.php"><i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda</a>
+        <div class="mt-4 text-center">
+            <a href="/index.php"><iconify-icon icon="ph:arrow-left" class="me-1"></iconify-icon>Kembali ke Beranda</a>
         </div>
     </div>
 </div>
@@ -182,7 +184,7 @@ $pageTitle = 'Daftar Akun - BookNest';
         const pwd = document.getElementById('password');
         const icon = document.getElementById('eyeIcon1');
         pwd.type = pwd.type === 'password' ? 'text' : 'password';
-        icon.className = pwd.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+        icon.setAttribute('icon', pwd.type === 'password' ? 'ph:eye' : 'ph:eye-slash');
     });
 
     // Password strength indicator
@@ -216,11 +218,11 @@ $pageTitle = 'Daftar Akun - BookNest';
     document.getElementById('confirm_password').addEventListener('input', function() {
         const pwd = document.getElementById('password').value;
         const icon = document.getElementById('matchIcon');
-        if (this.value === '') { icon.textContent = ''; return; }
+        if (this.value === '') { icon.innerHTML = ''; return; }
         if (this.value === pwd) {
-            icon.innerHTML = '<i class="bi bi-check-circle-fill" style="color:var(--success)"></i>';
+            icon.innerHTML = '<iconify-icon icon="ph:check-circle-fill" style="color:var(--success)"></iconify-icon>';
         } else {
-            icon.innerHTML = '<i class="bi bi-x-circle-fill" style="color:var(--danger)"></i>';
+            icon.innerHTML = '<iconify-icon icon="ph:x-circle-fill" style="color:var(--danger)"></iconify-icon>';
         }
     });
 

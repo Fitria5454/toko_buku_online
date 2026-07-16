@@ -75,8 +75,9 @@ $adminPage = 'users';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link href="/assets/css/style.css" rel="stylesheet">
+    <style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 </head>
 <body>
 <div class="admin-layout">
@@ -84,7 +85,7 @@ $adminPage = 'users';
     <main class="admin-content">
         <div class="admin-topbar">
             <div>
-                <h1 class="admin-page-title">👥 Kelola Pengguna</h1>
+                <h1 class="admin-page-title"><iconify-icon icon="ph:users" class="me-2"></iconify-icon>Kelola Pengguna</h1>
                 <p class="admin-page-subtitle">Daftar semua pengguna terdaftar di BookNest</p>
             </div>
             <div style="text-align:right;">
@@ -101,7 +102,7 @@ $adminPage = 'users';
                 <div class="row g-3 align-items-center">
                     <div class="col-md-9">
                         <div class="search-input-wrapper">
-                            <i class="bi bi-search search-icon"></i>
+                            <iconify-icon icon="ph:magnifying-glass" class="search-icon"></iconify-icon>
                             <input type="text" name="search" class="search-input"
                                    placeholder="Cari nama atau email..."
                                    value="<?= e($search) ?>">
@@ -109,7 +110,7 @@ $adminPage = 'users';
                     </div>
                     <div class="col-md-3">
                         <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:0.75rem;">
-                            <i class="bi bi-search"></i> Cari
+                            <iconify-icon icon="ph:magnifying-glass"></iconify-icon> Cari
                         </button>
                     </div>
                 </div>
@@ -189,7 +190,7 @@ $adminPage = 'users';
                                                value="<?= $user['role'] === 'admin' ? 'user' : 'admin' ?>">
                                         <button type="submit" class="btn-success-custom"
                                                 onclick="return confirm('Ubah role menjadi <?= $user['role'] === 'admin' ? 'user' : 'admin' ?>?')">
-                                            <i class="bi bi-arrow-left-right"></i>
+                                            <iconify-icon icon="ph:arrows-left-right"></iconify-icon>
                                             <?= $user['role'] === 'admin' ? 'Jadikan User' : 'Jadikan Admin' ?>
                                         </button>
                                     </form>
@@ -197,7 +198,7 @@ $adminPage = 'users';
                                      <a href="/admin/users.php?action=delete&id=<?= $user['id_users'] ?>"
                                        class="btn-danger-custom"
                                        data-confirm="Hapus pengguna \"<?= e($user['name']) ?>\"? Semua pesananya juga akan dihapus!">
-                                        <i class="bi bi-trash"></i>
+                                        <iconify-icon icon="ph:trash"></iconify-icon>
                                     </a>
                                 </div>
                                 <?php else: ?>

@@ -89,11 +89,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
  
-$categoryEmojis = ['Fiksi'=>'📖','Non-Fiksi'=>'📰','Teknologi'=>'💻','Pendidikan'=>'🎓','Bisnis'=>'💼','Sains'=>'🔬'];
+$categoryEmojis = [
+    'Fiksi' => '<iconify-icon icon="ph:book-open-text"></iconify-icon>',
+    'Non-Fiksi' => '<iconify-icon icon="ph:newspaper"></iconify-icon>',
+    'Teknologi' => '<iconify-icon icon="ph:laptop"></iconify-icon>',
+    'Pendidikan' => '<iconify-icon icon="ph:graduation-cap"></iconify-icon>',
+    'Bisnis' => '<iconify-icon icon="ph:briefcase"></iconify-icon>',
+    'Sains' => '<iconify-icon icon="ph:flask"></iconify-icon>'
+];
 $pageTitle  = 'Pesan Buku - ' . $book['title'] . ' | BookNest';
 $activePage = 'catalog';
 require_once 'includes/header.php';
 ?>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>iconify-icon { display:inline-block; vertical-align:-0.15em; }</style>
 
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -110,8 +120,9 @@ require_once 'includes/header.php';
 
             <!-- Error Alert -->
             <?php if ($error): ?>
-            <div class="alert alert-danger alert-auto-hide mb-4">
-                <i class="bi bi-exclamation-circle me-2"></i><?= e($error) ?>
+            <div class="alert alert-danger alert-dismissible alert-auto-hide mb-4" role="alert">
+                <iconify-icon icon="ph:warning-circle" class="me-2"></iconify-icon><?= e($error) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
 
@@ -128,7 +139,7 @@ require_once 'includes/header.php';
                         <div class="book-card-body">
                             <span class="book-category-badge"><?= e($book['category_name']) ?></span>
                             <h2 class="book-title" style="font-size:1.1rem;"><?= e($book['title']) ?></h2>
-                            <p class="book-author"><i class="bi bi-person me-1"></i><?= e($book['author']) ?></p>
+                            <p class="book-author"><iconify-icon icon="ph:user" class="me-1"></iconify-icon><?= e($book['author']) ?></p>
                             <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;">
                                 <?= e($book['description'] ?? '') ?>
                             </p>
@@ -156,7 +167,7 @@ require_once 'includes/header.php';
                 <div class="col-md-7">
                     <div class="table-card">
                         <div class="table-card-header">
-                            <h2 class="table-card-title">🛒 Form Pemesanan</h2>
+                            <h2 class="table-card-title"><iconify-icon icon="ph:shopping-cart" class="me-2"></iconify-icon>Form Pemesanan</h2>
                         </div>
                         <div style="padding:1.5rem;">
                             <form method="POST" id="orderForm">
@@ -170,7 +181,7 @@ require_once 'includes/header.php';
                                         <button type="button" id="qtyDecrease" 
                                                 class="btn-secondary-custom" 
                                                 style="padding:0.5rem 1rem;min-width:45px;justify-content:center;">
-                                            <i class="bi bi-dash-lg"></i>
+                                            <iconify-icon icon="ph:minus-bold"></iconify-icon>
                                         </button>
                                         <input type="number"
                                                id="quantity"
@@ -183,7 +194,7 @@ require_once 'includes/header.php';
                                         <button type="button" id="qtyIncrease"
                                                 class="btn-secondary-custom"
                                                 style="padding:0.5rem 1rem;min-width:45px;justify-content:center;">
-                                            <i class="bi bi-plus-lg"></i>
+                                            <iconify-icon icon="ph:plus-bold"></iconify-icon>
                                         </button>
                                         <span style="color:var(--text-muted);font-size:0.82rem;">
                                             Maks. <?= $book['stock'] ?>
@@ -219,11 +230,11 @@ require_once 'includes/header.php';
 
                                 <button type="submit" class="btn-primary-custom w-100" 
                                         style="justify-content:center;padding:0.9rem;">
-                                    <i class="bi bi-bag-check"></i> Konfirmasi Pesanan
+                                    <iconify-icon icon="ph:bag-check"></iconify-icon> Konfirmasi Pesanan
                                 </button>
                                 <a href="/index.php" class="btn-secondary-custom w-100 mt-2"
                                    style="justify-content:center;">
-                                    <i class="bi bi-arrow-left"></i> Batalkan
+                                    <iconify-icon icon="ph:arrow-left"></iconify-icon> Batalkan
                                 </a>
                             </form>
                         </div>
